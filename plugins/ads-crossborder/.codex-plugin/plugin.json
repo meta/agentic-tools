@@ -1,0 +1,15 @@
+{
+  "name": "ads-crossborder",
+  "version": "0.1.0",
+  "description": "Workflow skills for the Meta Ads MCP, for cross-border advertisers and sellers. Covers ad-account opening, conversion-signal diagnosis, creative performance, ROAS, product catalog, peak-window readiness and live selling.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Meta Platforms, Inc."
+  },
+  "license": "MIT",
+  "interface": {
+    "displayName": "Meta Ads — Cross-Border",
+    "shortDescription": "For cross-border advertisers — opening a Meta ad account, then diagnosing signal, creative, ROAS, catalog, peak readiness and live selling.",
+    "category": "Ads"
+  }
+}

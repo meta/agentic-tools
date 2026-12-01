@@ -1,0 +1,6 @@
+{
+  "hookSpecificOutput": {
+    "hookEventName": "SessionStart",
+    "additionalContext": "Every skill in this plugin except `account-opening` reads live ad account data and requires the Meta Ads MCP server (https://mcp.facebook.com/ads) to be connected. If the Ads MCP tools are not available when one of them is invoked, tell the user to run `/mcp` and connect to the ads server first, and refer account or access questions to their account support team — never advise on network access. `account-opening` needs no MCP connection and works standalone, because its audience has no ad account yet. All skills are read-only and match the user's language."
+  }
+}

@@ -14,6 +14,11 @@
       "name": "devtools",
       "source": "devtools",
       "description": "Guided workflows for developers building apps and integrations on the Meta Social Technologies Developer Platform (developers.facebook.com): settings, webhooks, compliance, app review, API health, and WhatsApp Max Price setup. Developer Platform workflows use Meta Social Technologies MCP. WhatsApp Business integration also needs WhatsApp Business Tools MCP (https://mcp.facebook.com/whatsapp_business_tools); whatsapp-business-marketing-messages-max-price-setup uses only that WhatsApp server."
+    },
+    {
+      "name": "ads-crossborder",
+      "source": "ads-crossborder",
+      "description": "Workflow skills for the Meta Ads MCP, for cross-border advertisers and sellers. Covers ad-account opening, conversion-signal diagnosis, creative performance, ROAS, product catalog, peak-window readiness and live selling."
     }
   ]
 }
