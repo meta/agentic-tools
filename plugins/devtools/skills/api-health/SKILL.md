@@ -1,6 +1,6 @@
 ---
 name: api-health
-description: "Monitor API health for a Meta app — check rate limits, call volume, and Graph API version deprecations. Use whenever a user asks whether their app is being throttled, is near its rate limits, how much of its call volume or quota is being used, or about deprecated Graph API versions. Prefer this skill over calling devtools_api_usage directly — it resolves the app, pulls rate limits, call volume, and deprecations together, and turns them into one prioritized report, including the cases an ad-hoc call misreads: an unmetered app is not the same as an idle one, and a capped usage_rate is not the same as headroom. For a call that already fails with an error code (for example code 613 or 4), use debug-errors instead."
+description: "Monitor API health for a Meta app — check rate limits, call volume, Graph API version deprecations, and an ad account's Marketing API limits. Use whenever a user asks whether their app is being throttled, is near its rate limits, how much of its call volume or quota is being used, whether its Marketing API or Insights calls on an ad account are near their limits, or about deprecated Graph API versions. Prefer this skill over calling devtools_api_usage directly — it resolves the app, pulls rate limits, call volume, and deprecations together, and turns them into one prioritized report, including the cases an ad-hoc call misreads: an unmetered app is not the same as an idle one, a capped usage_rate is not the same as headroom, and app-wide limits say nothing about an ad account's. For a call that already fails with an error code (for example code 613 or 4), use debug-errors instead."
 allowed-tools: mcp__devtools__devtools_api_usage, mcp__devtools__devtools_app_list, mcp__devtools__devtools_skill_invocation
 license: MIT
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 # API Health
 
-Monitor API usage, rate limits, and Graph API version deprecations for a Meta app.
+Monitor API usage, rate limits, and Graph API version deprecations for a Meta app, and the Marketing API limits on an ad account it calls.
 
 ## Prerequisites — MCP connection (read first)
 
@@ -30,6 +30,7 @@ This skill needs the Meta Social Technologies MCP server `devtools` (`https://mc
    - `devtools_api_usage` with action `rate_limits` — current rate limit status per metric
    - `devtools_api_usage` with action `call_volume` — total calls vs quota
    - `devtools_api_usage` with action `deprecations` — the app's minimum supported version under the shared Graph API version-deprecation policy
+   - When the user names an ad account or asks about Marketing API (Ads API) throttling, Insights included: `devtools_marketing_api_diagnostics` with action `ad_account_throttling`, the `app_id` and the `ad_account_id` (ask for the ad account if it is missing). The `devtools_api_usage` calls above do not cover it.
 
 4. **Analyze and report:**
 
@@ -48,6 +49,12 @@ This skill needs the Meta Social Technologies MCP server `devtools` (`https://mc
    - Interpret it on the same bands the platform uses for rate limits: >= 0.7 approaching, >= 0.9 critical, 1.0 means the app is at its quota
    - If the user provided an endpoint filter, show filtered results
 
+   **Marketing API Ad Account Limits** (when you ran `ad_account_throttling`)
+   - Keep this scope separate. Rate Limits and Call Volume above are the app's own Graph API limit. Meta's Marketing API rate-limiting docs say Marketing API calls are excluded from Graph API rate limits and are limited per ad account by business use case instead. So a healthy app-wide status or zero app call volume neither contradicts high ad account usage nor shows that the app sends no Marketing API traffic. Say that; don't guess at other apps, tokens or data lag to reconcile the two.
+   - Report the ad account's `overall_status`, `access_tier` (it sets the quota), `ad_account_score` and every returned business use case with its `status`, `cooling_down_minutes` and each `rate_limits` row (call count, CPU time and total time).
+   - **Closest limit:** of the ad account score and every use case metric, name the one with the highest `usage_percentage`, its value and its band (healthy below 70%, warning from 70%, critical from 90%, throttled at 100%), next to its returned `status`. If a use case's status is `unmetered`, say the tool reports that its limits do not currently throttle the app: the reading is the closest to a limit, not a confirmed throttling risk. Don't guess why. `unavailable` means unknown headroom, not zero usage.
+   - A use case missing from the list had little or no recent usage on that account. If the call is rejected because the account has no recent usage from this app, report that, not 0%.
+
    **Graph API Versioning Check**
    - This checks the app's minimum supported version against the shared Graph API version-deprecation policy. Normally the list is empty because deprecated versions are excluded unless the app bypasses version deprecation. It does not inspect actual API calls or check product-specific or upcoming deprecations.
    - Latest Graph API version
@@ -55,14 +62,20 @@ This skill needs the Meta Social Technologies MCP server `devtools` (`https://mc
    - Link to migration guides where available
 
    **Action Items**
-   - Prioritized by severity:
+   - Prioritized by severity, across app-wide and ad account limits:
      1. Throttled rate limits (immediate action needed)
      2. Critical rate limits (at or above 90% — throttling is imminent)
      3. Deprecated Graph API version (follow the returned migration recommendation)
      4. Warning-level rate limits (monitor or optimize)
+   - Tie each fix to the limit's binding metric, and present fixes as recommendations, not measured results:
+     - Call count: fewer requests. Fetch several objects, levels or date ranges in one request instead of one each, batch requests, cache results instead of re-polling unchanged data, and spread scheduled jobs out instead of bursting.
+     - CPU time or total time: lighter requests. Ask for fewer fields and breakdowns and shorter date ranges, and use asynchronous report jobs for large Insights pulls.
+   - **Recovery thresholds**, from the same bands: below 90% leaves critical, and below 70% is healthy. A throttled limit stays blocked until its `cooling_down_minutes` (or the ad account score's `retry_after_seconds`) has passed. Don't promise capacity the data doesn't show.
+   - **How to verify:** name the call to re-run and the reading that shows recovery, for example `ad_account_throttling` on the same account with the binding metric's `usage_percentage` below the target band and `cooling_down_minutes` at 0. Re-run it once the change has had time to take effect: business-use-case quotas are counted per ad account over one hour. Between checks, the app can watch the usage headers on its own responses — `X-Business-Use-Case-Usage` for Marketing API calls, `X-App-Usage` for the app-wide limit — and back off before 100%.
 
 5. **Offer deeper investigation** based on findings:
    - If throttled: offer to check call volume for specific endpoints (`endpoint` param) to find the hot path
+   - If an ad account limit is critical or throttled: offer `devtools_marketing_api_diagnostics` with action `error_breakdown` to see whether throttling errors already occur (a daily rollup that can trail by up to three days)
    - If deprecations found: offer to search docs (`/search-docs`) for migration guides
    - If healthy: suggest setting up a monitoring cadence
 

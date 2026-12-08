@@ -54,10 +54,10 @@ Developer Platform skills require **Meta Social Technologies MCP** (`https://mcp
 |-------|-----------|-------------|
 | app-health-check | `plugins/devtools/skills/app-health-check/` | Runs a comprehensive audit of a Meta app — settings, security, compliance, app review, rate limits, and a shared Graph API version-deprecation check in one pass (not an audit of actual API calls). |
 | webhook-setup | `plugins/devtools/skills/webhook-setup/` | Sets up webhooks end-to-end — discovers topics, subscribes to fields, and verifies with a test payload. |
-| app-review-prep | `plugins/devtools/skills/app-review-prep/` | Prepares a Meta app for App Review — checks status, requirements, privileges, submission history, and compliance blockers. |
+| app-review-prep | `plugins/devtools/skills/app-review-prep/` | Prepares a Meta app for App Review, or finds what blocks an app or integration — checks status, requirements, privileges, submission history, and compliance blockers, and separates confirmed blockers from conditional and unknown ones. |
 | debug-webhooks | `plugins/devtools/skills/debug-webhooks/` | Troubleshoots webhook delivery issues — inspects subscriptions, sends test payloads, diagnoses misconfigurations. |
 | compliance-check | `plugins/devtools/skills/compliance-check/` | Audits compliance posture — surfaces violations, required actions, and recommendations with remediation guidance. |
-| api-health | `plugins/devtools/skills/api-health/` | Monitors API health — checks rate limits, call volume, and the shared Graph API version-deprecation policy, not all APIs the app uses. |
+| api-health | `plugins/devtools/skills/api-health/` | Monitors API health — checks rate limits, call volume, the shared Graph API version-deprecation policy (not all APIs the app uses), and an ad account's Marketing API limits, kept apart from the app-wide ones. |
 | api-integration | `plugins/devtools/skills/api-integration/` | Guides a developer through setting up a new Meta API integration — discovers APIs, fetches setup guides, authentication, permissions, and code examples. |
 | search-docs | `plugins/devtools/skills/search-docs/` | Searches Meta developer documentation for API guides, references, and tutorials. |
 | search-code-examples | `plugins/devtools/skills/search-code-examples/` | Finds code examples for a Meta API task and returns them verbatim from the docs, with the page and section they came from. |

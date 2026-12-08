@@ -106,10 +106,10 @@ The skills live under `plugins/devtools/skills/` rather than a top-level `skills
 |-------|-------------|
 | `/app-health-check` | Full app audit — settings, security, compliance, and app review in one report |
 | `/webhook-setup` | End-to-end webhook subscription wizard with test verification |
-| `/app-review-prep` | App Review readiness check — requirements, privileges, and submission history |
+| `/app-review-prep` | App Review readiness and blocker check — requirements, privileges, submission history, and compliance blockers |
 | `/debug-webhooks` | Troubleshoot webhook delivery issues — inspect, test, and fix subscriptions |
 | `/compliance-check` | Compliance audit — violations, required actions, and remediation guidance |
-| `/api-health` | API health monitoring — rate limits, call volume, and a shared Graph API version-deprecation check; not an audit of actual calls |
+| `/api-health` | API health monitoring — rate limits, call volume, an ad account's Marketing API limits, and a shared Graph API version-deprecation check; not an audit of actual calls |
 | `/api-integration` | Start a new API integration — fetches setup guides, auth, permissions, and code examples |
 | `/search-docs` | Search Meta developer documentation for API guides and references |
 | `/search-code-examples` | Find code examples for a Meta API task, quoted verbatim from the docs |
