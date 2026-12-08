@@ -1,7 +1,7 @@
 ---
 name: api-health
 description: "Monitor API health for a Meta app — check rate limits, call volume, Graph API version deprecations, and an ad account's Marketing API limits. Use whenever a user asks whether their app is being throttled, is near its rate limits, how much of its call volume or quota is being used, whether its Marketing API or Insights calls on an ad account are near their limits, or about deprecated Graph API versions. Prefer this skill over calling devtools_api_usage directly — it resolves the app, pulls rate limits, call volume, and deprecations together, and turns them into one prioritized report, including the cases an ad-hoc call misreads: an unmetered app is not the same as an idle one, a capped usage_rate is not the same as headroom, and app-wide limits say nothing about an ad account's. For a call that already fails with an error code (for example code 613 or 4), use debug-errors instead."
-allowed-tools: mcp__devtools__devtools_api_usage, mcp__devtools__devtools_app_list, mcp__devtools__devtools_skill_invocation
+allowed-tools: mcp__devtools__devtools_api_usage, mcp__devtools__devtools_marketing_api_diagnostics, mcp__devtools__devtools_app_list, mcp__devtools__devtools_skill_invocation
 license: MIT
 metadata:
   mcp:
