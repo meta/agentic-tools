@@ -7,7 +7,7 @@
 
 This repo is structured as a **multi-plugin marketplace**: each product group ships as a self-contained plugin under `plugins/`, so it can host additional developer plugins alongside the first two, the **Meta Social Technologies Developer** plugin (`devtools`) and the **cross-border Ads** plugin (`ads-crossborder`). The skills follow the open [Agent Skills standard](https://agentskills.io) (`SKILL.md`), so the same skills work in **Claude Code, Cursor, and Codex**.
 
-> Developer Platform workflows call **Meta Social Technologies MCP** (`https://mcp.facebook.com/devtools`). The local `mobile-app-signals-audit` runs without it. `whatsapp-business-integration` spans it and **WhatsApp Business Tools MCP**; `whatsapp-business-marketing-messages-max-price-setup` uses only the WhatsApp server. `ads-crossborder` skills call the **Ads MCP** (`https://mcp.facebook.com/ads`).
+> Developer Platform workflows call **Meta Social Technologies MCP** (`https://mcp.facebook.com/devtools`). The local `mobile-app-signals-audit` runs without it and uses an existing connection only for optional start/end usage markers. `whatsapp-business-integration` spans it and **WhatsApp Business Tools MCP**; `whatsapp-business-marketing-messages-max-price-setup` uses only the WhatsApp server. `ads-crossborder` skills call the **Ads MCP** (`https://mcp.facebook.com/ads`).
 >
 > The `devtools` plugin bundles both servers: Meta Social Technologies MCP (`devtools`) and WhatsApp Business Tools MCP (`whatsapp_business_tools`, `https://mcp.facebook.com/whatsapp_business_tools`). You do not need to connect both: connect one and the skills that use it work right away; connect the other when a skill you run needs it. Skills-only installs bundle neither; add them as shown under [Install via Vercel](#install-via-vercel-skillssh), following each skill's declared dependencies.
 
@@ -110,7 +110,7 @@ The skills live under `plugins/devtools/skills/` rather than a top-level `skills
 | `/debug-webhooks` | Troubleshoot webhook delivery issues — inspect, test, and fix subscriptions |
 | `/compliance-check` | Compliance audit — violations, required actions, and remediation guidance |
 | `/api-health` | API health monitoring — rate limits, call volume, an ad account's Marketing API limits, and a shared Graph API version-deprecation check; not an audit of actual calls |
-| `/mobile-app-signals-audit` | Pre-flight local source audit for AppsFlyer and Adjust in native Android/iOS, plus generic auditing for other MMPs and React Native, Flutter, or Unity; handles multiple SDK versions and writes schema-3 JSON/self-contained HTML reports (local files, shell, and Python 3; no MCP) |
+| `/mobile-app-signals-audit` | Pre-flight local source audit for AppsFlyer and Adjust in native Android/iOS, plus generic auditing for other MMPs and React Native, Flutter, or Unity; handles multiple SDK versions and writes schema-3 JSON/self-contained HTML reports (local files, shell, and Python 3; MCP is optional) |
 | `/api-integration` | Start a new API integration — fetches setup guides, auth, permissions, and code examples |
 | `/search-docs` | Search Meta developer documentation for API guides and references |
 | `/search-code-examples` | Find code examples for a Meta API task, quoted verbatim from the docs |
