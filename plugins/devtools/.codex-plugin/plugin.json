@@ -1,7 +1,7 @@
 {
   "name": "devtools",
   "version": "0.1.0",
-  "description": "Guided workflows for developers building apps and integrations on the Meta Social Technologies Developer Platform (developers.facebook.com): settings, webhooks, compliance, app review, API health, and WhatsApp Max Price setup. Developer Platform workflows use Meta Social Technologies MCP. WhatsApp Business integration also needs WhatsApp Business Tools MCP (https://mcp.facebook.com/whatsapp_business_tools); whatsapp-business-marketing-messages-max-price-setup uses only that WhatsApp server.",
+  "description": "Guided workflows for developers building apps and integrations on the Meta Social Technologies Developer Platform (developers.facebook.com): settings, webhooks, compliance, app review, API health, mobile app signals source audits, and WhatsApp Max Price setup. Most Developer Platform workflows use Meta Social Technologies MCP; the mobile app signals source audit runs locally. WhatsApp Business integration also needs WhatsApp Business Tools MCP (https://mcp.facebook.com/whatsapp_business_tools); whatsapp-business-marketing-messages-max-price-setup uses only that WhatsApp server.",
   "skills": "./skills/",
   "author": {
     "name": "Meta Platforms, Inc."
@@ -9,7 +9,7 @@
   "license": "MIT",
   "interface": {
     "displayName": "Meta Social Technologies Developer",
-    "shortDescription": "For developers on developers.facebook.com — manage the Meta apps you build: settings, webhooks, compliance, app review, and API health.",
+    "shortDescription": "Manage Meta apps (settings, webhooks, compliance, review, API health), audit mobile app signals source, and configure WhatsApp Max Price.",
     "category": "DevTools"
   }
 }

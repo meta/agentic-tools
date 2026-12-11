@@ -1,13 +1,13 @@
 # Agentic Tools
 
-**Meta Agentic Tools** is Meta's marketplace of agent plugins and skills for developers building apps and integrations on the Meta Social Technologies Developer Platform (developers.facebook.com), also known as Meta for Developers: Social Technologies. Manage the Meta apps you build there: settings, webhooks, compliance, app review, and API health, via the [Meta Social Technologies MCP](https://developers.facebook.com/documentation/mcp/devtools-mcp).
+**Meta Agentic Tools** is Meta's marketplace of agent plugins and skills for developers building apps and integrations on the Meta Social Technologies Developer Platform (developers.facebook.com), also known as Meta for Developers: Social Technologies. Manage the Meta apps you build there—settings, webhooks, compliance, app review, and API health—and run local pre-flight mobile app signals source audits. Most workflows use the [Meta Social Technologies MCP](https://developers.facebook.com/documentation/mcp/devtools-mcp); the local source audit runs without it.
 
 > [!NOTE]
 > **Meta Social Technologies MCP was formerly known as Meta Developer Tools MCP.** The server endpoint, the `devtools` plugin id, and the `devtools_` tool name prefix are unchanged, so existing installs and client configurations keep working.
 
 This repo is structured as a **multi-plugin marketplace**: each product group ships as a self-contained plugin under `plugins/`, so it can host additional developer plugins alongside the first two, the **Meta Social Technologies Developer** plugin (`devtools`) and the **cross-border Ads** plugin (`ads-crossborder`). The skills follow the open [Agent Skills standard](https://agentskills.io) (`SKILL.md`), so the same skills work in **Claude Code, Cursor, and Codex**.
 
-> Developer Platform workflows call **Meta Social Technologies MCP** (`https://mcp.facebook.com/devtools`). `whatsapp-business-integration` spans it and **WhatsApp Business Tools MCP**; `whatsapp-business-marketing-messages-max-price-setup` uses only the WhatsApp server. `ads-crossborder` skills call the **Ads MCP** (`https://mcp.facebook.com/ads`).
+> Developer Platform workflows call **Meta Social Technologies MCP** (`https://mcp.facebook.com/devtools`). The local `mobile-app-signals-audit` runs without it. `whatsapp-business-integration` spans it and **WhatsApp Business Tools MCP**; `whatsapp-business-marketing-messages-max-price-setup` uses only the WhatsApp server. `ads-crossborder` skills call the **Ads MCP** (`https://mcp.facebook.com/ads`).
 >
 > The `devtools` plugin bundles both servers: Meta Social Technologies MCP (`devtools`) and WhatsApp Business Tools MCP (`whatsapp_business_tools`, `https://mcp.facebook.com/whatsapp_business_tools`). You do not need to connect both: connect one and the skills that use it work right away; connect the other when a skill you run needs it. Skills-only installs bundle neither; add them as shown under [Install via Vercel](#install-via-vercel-skillssh), following each skill's declared dependencies.
 
@@ -77,7 +77,7 @@ npx skills add facebook/agentic-tools --skill '*'
 ```
 
 > [!WARNING]
-> This installs the skill text only. It does NOT install or authenticate the MCP server — you must add it separately, or the skills cannot run.
+> This installs the skill text only. It does NOT install or authenticate the MCP server. Add the server separately for workflows that require it.
 
 Add the servers each installed skill requires. `whatsapp-business-integration` uses both servers below; `whatsapp-business-marketing-messages-max-price-setup` needs only `whatsapp_business_tools`. The example uses Claude Code's `http` transport name; for Cursor, omit `type` and keep each URL.
 
@@ -110,6 +110,7 @@ The skills live under `plugins/devtools/skills/` rather than a top-level `skills
 | `/debug-webhooks` | Troubleshoot webhook delivery issues — inspect, test, and fix subscriptions |
 | `/compliance-check` | Compliance audit — violations, required actions, and remediation guidance |
 | `/api-health` | API health monitoring — rate limits, call volume, an ad account's Marketing API limits, and a shared Graph API version-deprecation check; not an audit of actual calls |
+| `/mobile-app-signals-audit` | Pre-flight local source audit for AppsFlyer and Adjust in native Android/iOS, plus generic auditing for other MMPs and React Native, Flutter, or Unity; handles multiple SDK versions and writes schema-3 JSON/self-contained HTML reports (local files, shell, and Python 3; no MCP) |
 | `/api-integration` | Start a new API integration — fetches setup guides, auth, permissions, and code examples |
 | `/search-docs` | Search Meta developer documentation for API guides and references |
 | `/search-code-examples` | Find code examples for a Meta API task, quoted verbatim from the docs |
@@ -150,6 +151,7 @@ agentic-tools/
         │   ├── debug-webhooks/
         │   ├── compliance-check/
         │   ├── api-health/
+        │   ├── mobile-app-signals-audit/
         │   ├── api-integration/
         │   ├── search-docs/
         │   ├── search-code-examples/

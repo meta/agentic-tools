@@ -1,10 +1,10 @@
 # Agentic Tools
 
-> Guided workflows for developers building apps and integrations on the Meta Social Technologies Developer Platform (developers.facebook.com): settings, webhooks, compliance, app review, and API health. Requires the Meta Social Technologies MCP (formerly Meta Developer Tools MCP).
+> Guided workflows for developers building apps and integrations on the Meta Social Technologies Developer Platform (developers.facebook.com): settings, webhooks, compliance, app review, API health, and mobile app signals source audits. Most workflows require the Meta Social Technologies MCP (formerly Meta Developer Tools MCP); the local source audit runs without it.
 
 ## MCP Tools
 
-The skills discover tools from their required connected MCP servers. Developer Platform workflows use `devtools`; `whatsapp-business-marketing-messages-max-price-setup` uses only `whatsapp_business_tools`. Plugin installs bundle both servers, and users need not connect both: one connected server is enough for the skills that use it; connect the other when a skill needs it. Skills-only installs must add and authenticate them separately. Installing a skill does not connect MCP.
+The skills discover tools from their required connected MCP servers. Most Developer Platform workflows use `devtools`; `mobile-app-signals-audit` runs locally without MCP. `whatsapp-business-marketing-messages-max-price-setup` uses only `whatsapp_business_tools`. Plugin installs bundle both servers, and users need not connect both: one connected server is enough for the skills that use it; connect the other when a skill needs it. Skills-only installs must add and authenticate them separately. Installing a skill does not connect MCP.
 
 ## Workflows
 
@@ -25,6 +25,9 @@ Pull compliance status, app settings, and DPO info. Categorize findings by sever
 
 ### API Health
 Check rate limits, call volume (with optional endpoint filter and lookback window), and the app's minimum supported version under the shared Graph API version-deprecation policy. This does not inspect actual API calls or check product-specific or upcoming deprecations. Rate limit thresholds: 80% = warning, 100% = throttled. Prioritize action items by severity.
+
+### Mobile App Signals Audit
+Audit AppsFlyer and Adjust in native Android or iOS source in depth, including multiple SDK versions. Use the generic route for other MMPs and for React Native, Flutter, or Unity integrations. Check startup, purchases, revenue/currency, deduplication, ad revenue, consent, Android referrers and advertising ID, deep links, iOS App Tracking Transparency, App AEM, and SKAdNetwork. The workflow is appless and needs no MCP; it requires local file access, shell, and Python 3, then writes schema-3 JSON and a self-contained HTML report.
 
 ### API Integration
 Guide a developer through setting up a Meta API integration (WhatsApp, Instagram, Messenger, Pages, Ads, etc.). Run multiple layered doc searches covering overview, authentication, permissions, endpoints, webhooks, and code examples. Cross-reference app permissions if app_id is provided. Produce a complete integration guide with prerequisites, setup steps, code examples, and common pitfalls.

@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{TITLE}}</title><style>
+:root{
+  --paper:#eef1f5; --card:#ffffff; --sunk:#e6eaf0; --rail:#f4f6f9;
+  --ink:#12161d; --ink-2:#454c58; --ink-3:#828b99;
+  --rule:rgba(18,22,29,.12); --rule-soft:rgba(18,22,29,.06);
+  --crit:#c8322a; --warn:#9a6b12; --info:#2f6f8f; --ok:#2f7d4f;
+  --accent:#2b5bd7; --accent-soft:rgba(43,91,215,.10);
+  --sans:'Inter',-apple-system,'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif;
+  --disp:'Space Grotesk','Inter',-apple-system,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Monaco,'Cascadia Code',monospace;
+  --sh:0 1px 2px rgba(18,22,29,.05), 0 14px 34px -24px rgba(18,22,29,.40);
+  --r:12px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0b0e13; --card:#141922; --sunk:#0d1117; --rail:#101620;
+    --ink:#e9edf4; --ink-2:#a4adbb; --ink-3:#6a7381;
+    --rule:rgba(255,255,255,.12); --rule-soft:rgba(255,255,255,.06);
+    --crit:#ff6b62; --warn:#e6b055; --info:#7fc0d6; --ok:#63cf92;
+    --accent:#6f95ff; --accent-soft:rgba(111,149,255,.14);
+    --sh:0 1px 2px rgba(0,0,0,.5), 0 22px 46px -28px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); line-height:1.55; font-size:15px;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(120% 60% at 88% -8%,var(--accent-soft) 0%,transparent 55%);
+}
+.wrap{max-width:940px; margin:0 auto; padding:52px 26px 80px}
+a{color:var(--accent)}
+
+/* masthead */
+.mast{
+  display:grid; grid-template-columns:1fr auto; gap:22px; align-items:end;
+  padding-bottom:18px; border-bottom:2px solid var(--ink); margin:0 0 26px;
+}
+.eyebrow{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.32em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 12px;
+}
+.title{
+  font-family:var(--disp); font-weight:600; font-size:clamp(28px,5vw,46px);
+  line-height:1.04; letter-spacing:-.02em; margin:0;
+}
+.title b{color:var(--accent); font-weight:600}
+.subject{margin:12px 0 0; font-family:var(--mono); font-size:11px; color:var(--ink-3)}
+.subject code{
+  color:var(--accent); background:var(--sunk); border:1px solid var(--rule-soft);
+  padding:1px 7px; border-radius:6px;
+}
+.mode{margin:6px 0 0; font-family:var(--mono); font-size:10px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3)}
+.stamp{
+  font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-3); text-align:right; white-space:nowrap;
+}
+
+/* verdict rail + tally — asymmetric split, not a card row */
+.head-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:16px; margin:0 0 8px}
+.verdict{
+  background:var(--rail); border:1px solid var(--rule); border-left:4px solid var(--ink-3);
+  border-radius:var(--r); padding:20px 22px; box-shadow:var(--sh);
+}
+.verdict.crit{border-left-color:var(--crit)}
+.verdict.warn{border-left-color:var(--warn)}
+.verdict.info{border-left-color:var(--info)}
+.verdict.ok{border-left-color:var(--ok)}
+.verdict .vlabel{font-family:var(--mono); font-size:9.5px; letter-spacing:.24em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 9px}
+.verdict .vhead{font-family:var(--disp); font-size:26px; font-weight:600; margin:0; letter-spacing:-.01em}
+.verdict.crit .vhead{color:var(--crit)}
+.verdict.warn .vhead{color:var(--warn)}
+.verdict.info .vhead{color:var(--info)}
+.verdict.ok .vhead{color:var(--ok)}
+.verdict .vsub{margin:8px 0 0; font-size:13.5px; color:var(--ink-2)}
+.meter{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--rule); border-radius:var(--r); overflow:hidden;
+  background:var(--card); box-shadow:var(--sh);
+}
+.meter .cell{padding:16px 18px; border-right:1px solid var(--rule-soft)}
+.meter .cell:last-child{border-right:0}
+.meter b{font-family:var(--mono); font-size:30px; font-variant-numeric:tabular-nums;
+  display:block; line-height:1; color:var(--ink)}
+.meter .cell.crit b{color:var(--crit)}
+.meter .cell.warn b{color:var(--warn)}
+.meter .cell.info b{color:var(--info)}
+.meter span{font-family:var(--mono); font-size:9.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3); display:block; margin-top:8px}
+
+.lede{max-width:64ch; color:var(--ink-2); font-size:14.5px; margin:22px 0 0}
+
+/* section headers */
+.sec{
+  font-family:var(--mono); font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--ink-3); display:flex; justify-content:space-between; align-items:baseline;
+  margin:46px 0 6px; padding-bottom:10px; border-bottom:1px solid var(--rule);
+}
+.sec span{letter-spacing:.08em}
+
+/* findings ledger — numbered varied rows with a severity spine */
+.entry{
+  position:relative; display:grid; grid-template-columns:40px 1fr; gap:16px;
+  padding:22px 6px 22px 18px; border-bottom:1px solid var(--rule-soft);
+  animation:rise .5s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i,0)*55ms);
+}
+.entry::before{content:""; position:absolute; left:0; top:24px; bottom:24px;
+  width:3px; border-radius:2px; background:var(--ink-3)}
+.entry.sev-Critical::before{background:var(--crit)}
+.entry.sev-Warning::before{background:var(--warn)}
+.entry.sev-Info::before{background:var(--info)}
+.entry__no{font-family:var(--disp); font-size:22px; color:var(--ink-3);
+  font-variant-numeric:tabular-nums; line-height:1.3}
+.entry__head{display:flex; flex-wrap:wrap; gap:8px 13px; align-items:baseline; margin-bottom:9px}
+.entry__id{font-family:var(--mono); font-size:15px; font-weight:600; color:var(--ink); margin:0}
+.tags{display:flex; flex-wrap:wrap; gap:6px}
+.tag{font-family:var(--mono); font-size:9px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-2); border:1px solid var(--rule); border-radius:999px; padding:2px 8px}
+.tag--sev.sev-Critical{color:var(--crit); border-color:color-mix(in srgb,var(--crit) 45%,transparent)}
+.tag--sev.sev-Warning{color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.tag--sev.sev-Info{color:var(--info); border-color:color-mix(in srgb,var(--info) 45%,transparent)}
+.tag--verified{color:var(--ok); border-color:color-mix(in srgb,var(--ok) 42%,transparent)}
+.tag--heuristic{color:var(--warn); border-style:dashed; border-color:color-mix(in srgb,var(--warn) 48%,transparent)}
+.loc{margin:0 0 9px; display:flex; gap:9px; align-items:center; flex-wrap:wrap}
+.loc .lbl{font-family:var(--mono); font-size:9px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-3)}
+.loc code{font-family:var(--mono); font-size:12px; color:var(--accent);
+  background:var(--sunk); border:1px solid var(--rule-soft); padding:2px 7px; border-radius:6px}
+.snip{font-family:var(--mono); font-size:12px; color:var(--ink-2);
+  background:var(--sunk); border:1px solid var(--rule-soft); border-radius:8px;
+  padding:9px 12px; margin:0 0 11px; overflow-x:auto; white-space:pre}
+.msg{margin:0 0 12px; color:var(--ink); font-size:14.5px; line-height:1.5}
+.rec{border-left:2px solid color-mix(in srgb,var(--ok) 55%,transparent);
+  background:var(--sunk); border-radius:0 8px 8px 0; padding:10px 14px}
+.rec__label{font-family:var(--mono); font-size:9px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ok); display:block; margin-bottom:5px}
+.rec__body{margin:0; color:var(--ink-2); font-size:13px; line-height:1.5}
+
+/* advisory suggestions — DASHED accent spine, deliberately distinct from findings */
+.advisory-note{margin:14px 0 4px; padding:11px 15px; font-size:12.5px; line-height:1.5;
+  color:var(--ink-2); background:var(--sunk); border:1px dashed var(--rule); border-radius:10px}
+.advisory-note b{color:var(--ink)}
+.sug{position:relative; display:grid; grid-template-columns:40px 1fr; gap:16px;
+  padding:22px 6px 22px 18px; border-bottom:1px solid var(--rule-soft);
+  animation:rise .5s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i,0)*55ms)}
+.sug::before{content:""; position:absolute; left:0; top:24px; bottom:24px;
+  border-left:2px dashed var(--accent)}
+.sug.pri-high::before{border-color:var(--crit)}
+.sug.pri-medium::before{border-color:var(--warn)}
+.sug.pri-low::before{border-color:var(--info)}
+.sug__no{font-family:var(--disp); font-size:22px; color:var(--ink-3); line-height:1.3}
+.sug__head{display:flex; flex-wrap:wrap; gap:8px 13px; align-items:baseline; margin-bottom:9px}
+.sug__id{font-family:var(--disp); font-size:17px; font-weight:600; color:var(--ink); margin:0}
+.tag--advisory{color:var(--accent); border-style:dashed; border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.tag--pri.pri-high{color:var(--crit); border-color:color-mix(in srgb,var(--crit) 45%,transparent)}
+.tag--pri.pri-medium{color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.tag--pri.pri-low{color:var(--info); border-color:color-mix(in srgb,var(--info) 45%,transparent)}
+.sug .rec{border-left-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.sug .rec__label{color:var(--accent)}
+
+/* event inventory */
+.ev{display:grid; gap:9px; padding:18px 6px 18px 4px; border-bottom:1px solid var(--rule-soft)}
+.ev:last-child{border-bottom:0}
+.ev__head{display:flex; flex-wrap:wrap; gap:9px 12px; align-items:baseline}
+.ev__name{font-family:var(--mono); font-size:15px; font-weight:600; color:var(--ink); margin:0}
+.ev__meta{display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:0}
+.ev__meta dt{font-family:var(--mono); font-size:9px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:2px}
+.ev__meta dd{margin:0; color:var(--ink-2); font-size:13px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.ev__meta code{font-family:var(--mono); font-size:12px; color:var(--accent);
+  background:var(--sunk); border:1px solid var(--rule-soft); padding:1px 6px; border-radius:5px}
+.pkey{font-family:var(--mono); font-size:11px; color:var(--ink); background:var(--sunk);
+  border:1px solid var(--rule); border-radius:5px; padding:2px 7px}
+.pnote{font-size:12.5px; color:var(--ink-3); font-style:italic}
+.tag--standard{color:var(--info); border-color:color-mix(in srgb,var(--info) 42%,transparent)}
+.tag--custom{color:var(--ink-2)}
+.tag--src{color:var(--ink-3); background:var(--sunk)}
+
+/* clean state */
+.clean{border:1px solid var(--rule); border-left:3px solid var(--ok); border-radius:10px;
+  padding:20px; background:var(--card); color:var(--ink-2); font-size:14px; box-shadow:var(--sh)}
+.clean b{color:var(--ok); font-family:var(--disp); font-size:17px; display:block; margin-bottom:5px}
+
+/* checklist */
+.check{list-style:none; margin:14px 0 0; padding:0}
+.check li{display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:start;
+  padding:13px 4px; border-bottom:1px solid var(--rule-soft); color:var(--ink-2); font-size:14px}
+.check li:last-child{border-bottom:0}
+.check .box{width:15px; height:15px; margin-top:2px; border-radius:4px;
+  border:1.5px solid var(--ink-3); background:transparent}
+
+/* do first */
+.first{margin:22px 0 0; padding:16px 20px 16px 40px; background:var(--card);
+  border:1px solid var(--rule); border-radius:var(--r); box-shadow:var(--sh)}
+.first h2{font-family:var(--mono); font-size:10px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--ink-3); margin:0 0 8px -20px}
+.first li{margin:4px 0; font-size:14.5px}
+.first a{color:var(--ink); text-decoration-color:var(--rule)}
+
+/* custom events */
+.custom{margin-top:6px}
+.custom summary{cursor:pointer; padding:14px 4px; font-family:var(--mono); font-size:12px;
+  color:var(--ink-2); border-bottom:1px solid var(--rule-soft)}
+
+/* coverage */
+.readout{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:var(--r);
+  overflow:hidden; margin-top:14px}
+.rcell{background:var(--card); padding:14px 16px; min-width:0}
+.rcell dt{font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); margin:0 0 6px; overflow-wrap:anywhere}
+.rcell dd{font-family:var(--mono); font-size:13px; color:var(--ink); margin:0; overflow-wrap:anywhere}
+.limits{margin:16px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+.limits li{position:relative; padding:12px 14px 12px 34px; font-size:13px; color:var(--ink-2);
+  border:1px solid var(--rule-soft); border-radius:10px; background:var(--card)}
+.limits li::before{content:"!"; position:absolute; left:14px; top:11px;
+  font-family:var(--mono); font-weight:700; color:var(--warn)}
+.limits code{font-family:var(--mono); color:var(--accent); background:var(--sunk); padding:1px 5px; border-radius:5px}
+
+.foot{margin-top:52px; padding-top:16px; border-top:2px solid var(--ink);
+  font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-3); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+
+@keyframes rise{from{opacity:0; transform:translateY(9px)} to{opacity:1; transform:none}}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+@media (max-width:620px){
+  .mast{grid-template-columns:1fr} .stamp{text-align:left}
+  .head-grid{grid-template-columns:1fr}
+  .meter{grid-template-columns:1fr}
+  .meter .cell{border-right:0; border-bottom:1px solid var(--rule-soft)}
+  .meter .cell:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.entry,.sug{animation:none}}
+@media print{
+  body{background:#fff; color:#000}
+  .wrap{max-width:none; padding:0}
+  .entry,.sug{animation:none; break-inside:avoid}
+  .meter,.readout,.clean,.verdict{box-shadow:none}
+  .mast,.foot{border-color:#000}
+}
+</style></head><body>
+<main class='wrap'>
+<header class='mast'><div>
+<p class='eyebrow'>Mobile App Signals Audit &middot; {{PLATFORM}}</p>
+<h1 class='title'>{{SDK}} integration <b>brief</b></h1>
+<p class='subject'>Project <code>{{PROJECT}}</code> &middot; target <code>{{TARGET}}</code></p>
+<p class='mode'>{{ANALYSIS_MODE}}</p>
+</div>
+<div class='stamp'>generated {{GENERATED}}</div>
+</header>
+<section class='head-grid'>
+<div class='verdict {{VERDICT_TONE}}'><p class='vlabel'>Verdict</p>
+<p class='vhead'><span class='sr-only'>Status: </span>{{VERDICT_HEAD}}</p>
+<p class='vsub'>{{VERDICT_SUB}}</p></div>
+<div class='meter'>
+<div class='cell crit'><b>{{N_CRITICAL}}</b><span>Critical</span></div>
+<div class='cell warn'><b>{{N_WARNING}}</b><span>Warning</span></div>
+<div class='cell info'><b>{{N_INFO}}</b><span>Info</span></div></div>
+</section>
+<p class='lede'>Source review of the installs, purchases, ad revenue and other events
+this app sends to Meta through {{SDK}}. Runtime behavior and dashboard settings
+need checking by hand.</p>
+<!--NO-SDK-->
+
+<!--DO-FIRST:START-->
+<section class='first'><h2>Do first</h2><ol>
+<!--DO-FIRST-->
+</ol></section>
+<!--DO-FIRST:END-->
+
+<!--FINDINGS:START-->
+<h2 class='sec'>Findings <span>{{N_FINDINGS}} total</span></h2>
+<!--FINDINGS-->
+<!--FINDINGS:END-->
+
+<!--EVENTS:START-->
+<h2 class='sec'>Event inventory <span>{{N_EVENTS}} events</span></h2>
+<!--EVENTS-->
+<!--EVENTS:END-->
+
+<!--SUGGESTIONS:START-->
+<h2 class='sec'>Recommended events and next steps <span>advice</span></h2>
+<div class='advisory-note'>Suggestions from a reading of the code, <b>not</b> defects.
+Confirm each before acting.</div>
+<!--SUGGESTIONS-->
+<!--SUGGESTIONS:END-->
+
+<!--CHECKLIST:START-->
+<h2 class='sec' id='checklist'>Manual checklist <span>confirm by hand</span></h2>
+<ul class='check'>
+<!--CHECKLIST-->
+</ul>
+<!--CHECKLIST:END-->
+
+<h2 class='sec'>Coverage &amp; Limitations <span>what was inspected</span></h2>
+<dl class='readout'>
+<div class='rcell'><dt>platform</dt><dd>{{PLATFORM}}</dd></div>
+<div class='rcell'><dt>target</dt><dd>{{TARGET}}</dd></div>
+<div class='rcell'><dt>version</dt><dd>{{VERSION}}</dd></div>
+<div class='rcell'><dt>version_state</dt><dd>{{VERSION_STATE}}</dd></div>
+<div class='rcell'><dt>source</dt><dd>{{SOURCE}}</dd></div>
+<div class='rcell'><dt>analysis_mode</dt><dd>{{ANALYSIS_MODE}}</dd></div>
+</dl>
+<ul class='limits'>
+<li>{{LANGUAGE}} source review only. Runtime order, deduplication and
+dashboard settings are not checked here (see the checklist).</li>
+<li><b>Verified</b> findings are shown by the cited code. <b>Heuristic</b> findings
+depend on runtime behavior or an assumption; confirm them before acting.</li>
+</ul>
+<footer class='foot'><span>Mobile App Signals Audit &middot; {{PLATFORM}} &middot; generated {{GENERATED}}</span>
+<span>Static &middot; Self-contained &middot; No telemetry</span></footer>
+</main></body></html>

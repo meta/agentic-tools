@@ -4,7 +4,7 @@ This file helps AI agents navigate and use this repository effectively.
 
 ## What this repo is
 
-A skills repository for AI coding agents that provides workflow-oriented guidance for the **Meta Social Technologies Developer Platform**. Skills wrap the Meta Social Technologies MCP server tools into higher-level workflows for app management, webhook configuration, compliance auditing, app review preparation, API health monitoring, and documentation search.
+A skills repository for AI coding agents that provides workflow-oriented guidance for the **Meta Social Technologies Developer Platform**. Skills wrap the Meta Social Technologies MCP server tools into higher-level workflows for app management, webhook configuration, compliance auditing, app review preparation, API health monitoring, documentation search, and pre-flight mobile app signals source audits.
 
 ## Naming
 
@@ -20,7 +20,7 @@ These names are user-facing and easy to conflate. Use them exactly as written; d
 
 The plugin description is a single shared string, byte-identical across all five manifests. Change it in one place and propagate it to the other four.
 
-**`devtools` is a frozen identifier, not a name.** It is the plugin id, the MCP server key in every `mcp.json`, the `mcp__devtools__devtools_*` tool namespace in the thirteen Developer Platform skills' `allowed-tools`, the `plugins/devtools/` path, and the `devtools@facebook` install target. It is pinned to the MCP endpoint `https://mcp.facebook.com/devtools`, so it does not follow display-name changes. Renaming it breaks existing installs.
+**`devtools` is a frozen identifier, not a name.** It is the plugin id, the MCP server key in every `mcp.json`, the `mcp__devtools__devtools_*` tool namespace in the thirteen MCP-enabled Developer Platform skills' `allowed-tools`, the `plugins/devtools/` path, and the `devtools@facebook` install target. It is pinned to the MCP endpoint `https://mcp.facebook.com/devtools`, so it does not follow display-name changes. Renaming it breaks existing installs.
 
 ## How this repo is organized
 
@@ -42,7 +42,7 @@ Skills follow the open [Agent Skills standard](https://agentskills.io) (`SKILL.m
 
 ## MCP server dependency
 
-Developer Platform skills require **Meta Social Technologies MCP** (`https://mcp.facebook.com/devtools`). `whatsapp-business-marketing-messages-max-price-setup` requires only **WhatsApp Business Tools MCP** (`whatsapp_business_tools` at `https://mcp.facebook.com/whatsapp_business_tools`); `whatsapp-business-integration` spans both. The `devtools` plugin bundles both servers in `.mcp.json` / `mcp.json`, but users need not connect both: one connected server is enough for the skills that use it, and the other is connected when a skill first needs it. Skills-only installs bundle neither, so add and authenticate the servers separately there (see README). `ads-crossborder` skills target the **Ads MCP** (`https://mcp.facebook.com/ads`; see that plugin's `.mcp.json`). No server connection installs a skill or grants product eligibility. Follow each skill's metadata and prerequisites instead of requiring both servers for every skill.
+Most Developer Platform skills require **Meta Social Technologies MCP** (`https://mcp.facebook.com/devtools`); `mobile-app-signals-audit` is local and does not require MCP. `whatsapp-business-marketing-messages-max-price-setup` requires only **WhatsApp Business Tools MCP** (`whatsapp_business_tools` at `https://mcp.facebook.com/whatsapp_business_tools`); `whatsapp-business-integration` spans both. The `devtools` plugin bundles both servers in `.mcp.json` / `mcp.json`, but users need not connect both: one connected server is enough for the skills that use it, and the other is connected when a skill first needs it. Skills-only installs bundle neither, so add and authenticate the servers separately there (see README). `ads-crossborder` skills target the **Ads MCP** (`https://mcp.facebook.com/ads`; see that plugin's `.mcp.json`). No server connection installs a skill or grants product eligibility. Follow each skill's metadata and prerequisites instead of requiring both servers for every skill.
 
 - **Claude Code**: `claude plugin marketplace add facebook/agentic-tools` then `claude plugin install devtools@facebook`; connect with `/mcp`. The MCP config for both servers is bundled in the plugin's `.mcp.json`.
 - **Cursor**: install the `devtools` plugin from the Cursor marketplace (or load it locally from `~/.cursor/plugins/local/` while testing). The plugin auto-discovers the skills, the **Meta Social Technologies MCP** (`devtools`) and **WhatsApp Business Tools MCP** (`whatsapp_business_tools`) from its bundled `mcp.json`; authenticate each MCP from Settings → MCP on first use.
@@ -58,6 +58,7 @@ Developer Platform skills require **Meta Social Technologies MCP** (`https://mcp
 | debug-webhooks | `plugins/devtools/skills/debug-webhooks/` | Troubleshoots webhook delivery issues — inspects subscriptions, sends test payloads, diagnoses misconfigurations. |
 | compliance-check | `plugins/devtools/skills/compliance-check/` | Audits compliance posture — surfaces violations, required actions, and recommendations with remediation guidance. |
 | api-health | `plugins/devtools/skills/api-health/` | Monitors API health — checks rate limits, call volume, the shared Graph API version-deprecation policy (not all APIs the app uses), and an ad account's Marketing API limits, kept apart from the app-wide ones. |
+| mobile-app-signals-audit | `plugins/devtools/skills/mobile-app-signals-audit/` | Audits AppsFlyer and Adjust in native Android/iOS in depth, and other MMPs or React Native, Flutter, and Unity apps through a generic audit. Handles multiple SDK versions and writes schema-3 JSON and self-contained HTML reports. Requires local file access, shell, and Python 3; it is appless and does not require MCP. |
 | api-integration | `plugins/devtools/skills/api-integration/` | Guides a developer through setting up a new Meta API integration — discovers APIs, fetches setup guides, authentication, permissions, and code examples. |
 | search-docs | `plugins/devtools/skills/search-docs/` | Searches Meta developer documentation for API guides, references, and tutorials. |
 | search-code-examples | `plugins/devtools/skills/search-code-examples/` | Finds code examples for a Meta API task and returns them verbatim from the docs, with the page and section they came from. |
@@ -98,6 +99,7 @@ Developer Platform skills require **Meta Social Technologies MCP** (`https://mcp
 │       │   ├── debug-webhooks/
 │       │   ├── compliance-check/
 │       │   ├── api-health/
+│       │   ├── mobile-app-signals-audit/
 │       │   ├── api-integration/
 │       │   ├── search-docs/
 │       │   ├── search-code-examples/
@@ -124,7 +126,7 @@ Developer Platform skills require **Meta Social Technologies MCP** (`https://mcp
 ## Guidelines for agents working in this repo
 
 - **Skills are workflow-oriented.** Each skill orchestrates multiple MCP tool calls in a logical sequence, not just wrapping a single tool.
-- **Identify the app first for Developer Platform skills.** Resolve names through `devtools_app_list` where required. For `whatsapp-business-marketing-messages-max-price-setup`, establish the selected business and WhatsApp Business account instead; do not require a Developer Platform app or unrelated server.
+- **Identify the app first for app-scoped Developer Platform skills.** Resolve names through `devtools_app_list` where required. `mobile-app-signals-audit` is an appless local-source workflow; never require an app ID for it. For `whatsapp-business-marketing-messages-max-price-setup`, establish the selected business and WhatsApp Business account instead; do not require a Developer Platform app or unrelated server.
 - **Run independent calls in parallel.** Most skills collect data from multiple tools concurrently.
 - **Report failures per-section.** If one MCP call fails, include the error in the relevant report section rather than aborting.
 - **Cross-reference other skills.** When findings suggest a deeper investigation, point the user to the relevant skill.
