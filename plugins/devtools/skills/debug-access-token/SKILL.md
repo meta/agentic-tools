@@ -1,6 +1,6 @@
 ---
 name: debug-access-token
-description: "Diagnose a Meta access token problem (expired, wrong scopes, wrong app, invalid) WITHOUT the token ever entering the agent or AI provider context. Guides the developer to inspect the token themselves via the Access Token Debugger web tool or the public debug_token Graph API, then interprets the returned metadata. Use when an API call fails with an auth/OAuthException error (e.g. code 190) or a token isn't behaving as expected."
+description: "Diagnose a Meta access token problem (expired, wrong scopes, wrong app, invalid) WITHOUT the token ever entering the agent or AI provider context. Guides the developer to inspect the token themselves via the Access Token Debugger web tool or the public debug_token Graph API, then interprets the returned metadata. Use when an API call fails with an auth/OAuthException error (e.g. code 190) or a token isn't behaving as expected, and whenever the developer asks how to inspect or debug a token programmatically — how to call the debug_token endpoint, what parameters it takes (input_token / access_token), or how to authorize that call."
 allowed-tools: mcp__devtools__devtools_discovery
 license: MIT
 metadata:
