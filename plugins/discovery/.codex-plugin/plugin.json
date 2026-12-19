@@ -6,6 +6,7 @@
     "name": "Meta Platforms, Inc."
   },
   "license": "MIT",
+  "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Meta Discovery",

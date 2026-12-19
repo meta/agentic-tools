@@ -20,6 +20,13 @@ For a manual connection, use the Streamable HTTP URL in [the MCP configuration](
 - `meta_discovery`: Search public Meta developer docs (`search_docs`) or list Meta MCP servers in the public catalog (`list_mcp_servers`). The catalog is not exhaustive and does not indicate which servers your account can access.
 - `meta_docs`: Read a public developer documentation page (`full_document`).
 
+## Skills
+
+- [Search Docs](skills/search-docs/SKILL.md): Find official guides, references, or tutorials and answer from the relevant pages.
+- [Search Code Examples](skills/search-code-examples/SKILL.md): Find and quote an official API example with its source page and section.
+
+Both use only Meta Discovery MCP. In Claude Code, use `/discovery:search-docs` or `/discovery:search-code-examples` to select the public-docs version if you also have the DevTools plugin installed.
+
 ## Feedback
 
 Report plugin issues in the [Agentic Tools issue tracker](https://github.com/meta/agentic-tools/issues).
