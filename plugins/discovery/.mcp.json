@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "meta_discovery": {
+      "type": "http",
+      "url": "https://mcp.meta.com/discovery"
+    }
+  }
+}

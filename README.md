@@ -11,6 +11,10 @@ This repo is structured as a **multi-plugin marketplace**: each product group sh
 >
 > The `devtools` plugin bundles both servers: Meta Social Technologies MCP (`devtools`) and WhatsApp Business Tools MCP (`whatsapp_business_tools`, `https://mcp.facebook.com/whatsapp_business_tools`). You do not need to connect both: connect one and the skills that use it work right away; connect the other when a skill you run needs it. Skills-only installs bundle neither; add them as shown under [Install via Vercel](#install-via-vercel-skillssh), following each skill's declared dependencies.
 
+## Meta Discovery
+
+The [Meta Discovery plugin](plugins/discovery/README.md) connects to Meta Discovery MCP for public documentation and MCP server discovery. It does not require a Meta sign-in or include any product server connections.
+
 ## Installation
 
 ### Claude Code

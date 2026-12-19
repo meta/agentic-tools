@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "discovery",
+  "version": "1.0.0",
+  "description": "Find official Meta developer documentation and discover Meta MCP servers without signing in.",
+  "author": {
+    "name": "Meta Platforms, Inc."
+  },
+  "homepage": "https://developers.facebook.com/documentation/mcp",
+  "repository": "https://github.com/meta/agentic-tools",
+  "license": "MIT",
+  "keywords": ["meta", "mcp", "documentation", "discovery"]
+}

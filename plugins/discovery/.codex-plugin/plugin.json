@@ -1,0 +1,14 @@
+{
+  "name": "discovery",
+  "version": "1.0.0",
+  "description": "Find official Meta developer documentation and discover Meta MCP servers without signing in.",
+  "author": {
+    "name": "Meta Platforms, Inc."
+  },
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Meta Discovery",
+    "category": "DevTools"
+  }
+}

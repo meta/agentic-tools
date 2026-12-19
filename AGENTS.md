@@ -24,9 +24,9 @@ The plugin description is a single shared string, byte-identical across all five
 
 ## How this repo is organized
 
-This repo is a **multi-plugin marketplace**. Two marketplace manifests live at the repo root — `.claude-plugin/marketplace.json` (Claude Code / Codex) and `.cursor-plugin/marketplace.json` (Cursor) — and each product group is a self-contained plugin under `plugins/<group>/`. Today there are two groups, the **Meta Social Technologies Developer** plugin (`devtools`) and the **cross-border Ads** plugin (`ads-crossborder`). To add another product group later, drop in a sibling `plugins/<group>/` and add an entry to both marketplace manifests — no restructuring.
+Each plugin lives under `plugins/<group>/`. The root `.claude-plugin/marketplace.json` serves existing Claude Code and Codex installs under `facebook`; the root `.cursor-plugin/marketplace.json` lists the plugins for Cursor. [**Meta Discovery**](plugins/discovery/README.md) (`discovery`) has a [separate Claude Code marketplace](marketplaces/meta/.claude-plugin/marketplace.json) so its install ID is `discovery@meta` without changing existing `@facebook` installs.
 
-Each plugin (`plugins/devtools/`) contains:
+The `devtools` plugin contains:
 
 - `.claude-plugin/plugin.json` — Claude Code plugin manifest
 - `.cursor-plugin/plugin.json` — Cursor plugin manifest

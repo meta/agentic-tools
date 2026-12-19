@@ -1,0 +1,21 @@
+{
+  "name": "meta",
+  "owner": {
+    "name": "Meta Platforms, Inc."
+  },
+  "metadata": {
+    "description": "Official Meta plugins for AI agents."
+  },
+  "plugins": [
+    {
+      "name": "discovery",
+      "description": "Find official Meta developer documentation and discover Meta MCP servers without signing in.",
+      "version": "1.0.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/meta/agentic-tools.git",
+        "path": "plugins/discovery"
+      }
+    }
+  ]
+}
