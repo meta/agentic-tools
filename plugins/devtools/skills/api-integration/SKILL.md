@@ -1,6 +1,6 @@
 ---
 name: api-integration
-description: "Guide a developer through setting up a Meta API integration from scratch — discovers the right APIs, fetches setup guides, authentication requirements, permissions, and code examples. Use when the user wants to build with a specific Meta product (WhatsApp, Instagram, Messenger, Pages, Ads, etc.)."
+description: "Guide a developer through setting up a Meta API integration from scratch — discovers the right APIs, fetches setup guides, authentication requirements, permissions, and code examples. Use when the user wants to build with a specific Meta product (WhatsApp, Instagram, Messenger, Pages, Ads, etc.), or asks what to research, plan or know before building one, such as which docs to read or how many searches it takes."
 allowed-tools: mcp__devtools__devtools_discovery, mcp__devtools__devtools_app, mcp__devtools__devtools_app_review, mcp__devtools__devtools_app_list, mcp__devtools__devtools_skill_invocation
 license: MIT
 metadata:
@@ -19,6 +19,8 @@ Help a developer go from "I want to integrate with X" to having everything they 
 This skill needs the Meta Social Technologies MCP server `devtools` (`https://mcp.facebook.com/devtools`, streamable-http). Plugin installs bundle it; skills-only installs such as `npx skills add` do not ([setup](https://github.com/facebook/agentic-tools#install-via-vercel-skillssh)).
 
 **If the `mcp__devtools__*` tools are not available, STOP.** Do not invent tool output, including the step 1 tracking call. Ask the user to add the server and complete its OAuth flow (never ask for an access token), then continue.
+
+If the user only asks what to research or plan before building, you can still answer before the server is connected: tell them one search is not enough and that they should run several layered searches, one per area in step 3 (overview, authentication and access tokens, permissions, core API endpoints, webhooks, rate limits and quotas, and code examples). Say that you have not run these searches yet.
 
 ## Workflow
 
